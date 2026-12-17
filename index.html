@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>CSHB</title>
+<meta name="theme-color" content="#d63a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="brand"><img class="logo" src="icons/icon-192.png" alt="">CSHB</span>
+    <span class="month">
+      <button id="prevMonth" title="지난달">‹</button>
+      <span id="monthLabel"></span>
+      <button id="nextMonth" title="다음 달">›</button>
+    </span>
+    <span class="tools">
+      <button id="btnNew" title="직접 넣기">＋</button>
+      <button id="btnRefresh" title="새로고침">⟳</button>
+      <button id="btnSettings" title="설정">⚙</button>
+    </span>
+  </header>
+
+  <div id="banner" hidden></div>
+  <main id="main"></main>
+
+  <footer>
+    <div id="status" aria-live="polite"></div>
+    <form id="bar" autocomplete="off">
+      <button id="btnPaste" type="button" class="web-only" title="복사한 글 붙여넣고 바로 넣기">📋</button>
+      <textarea id="input" rows="1" placeholder="예: 점심 12000원 지출" enterkeyhint="send"></textarea>
+      <button id="btnSend" type="submit" title="넣기 (Enter)">➤</button>
+    </form>
+  </footer>
+</div>
+
+<dialog id="dlg"></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
